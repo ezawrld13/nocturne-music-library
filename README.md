@@ -85,3 +85,15 @@ NOCTURNE 不把“相似”当成唯一目标。第一版在高分偏好附近�
 - 用 OpenAI API 将音乐文本自动转换为 tags / mood / energy。
 - 接入 MusicBrainz 或 Spotify 的元数据与试听链接（须遵守平台 API 与版权规则）。
 - 将本地相似度算法替换为 embedding 向量检索。
+
+## 理想可行状态：连接曲库并直接播放
+
+NOCTURNE 的理想产品形态是连接多个音乐服务的私人音乐中枢。用户可导入本地 JSON/CSV，或通过正式 OAuth 授权、平台允许的公开歌单链接同步曲库元数据；每首歌保留原服务的深链接和获得许可的试听 URL。用户点击播放时，由原音乐服务或授权的预览流完成播放。NOCTURNE 不保存、不转码、不分发受版权保护的音频。
+
+以网易云音乐为案例，完整流程应为：用户选择“连接网易云” → 跳转网易云正式授权页 → 授权后返回 NOCTURNE → 同步歌单与元数据 → 在合法播放器或预览 URL 中播放。这需要网易云提供面向该用途的正式开发者授权。未获得授权时，产品仅提供公开歌单链接适配器与导出文件导入，绝不要求密码、Cookie 或二维码登录信息，也不通过非官方接口绕过平台限制。
+
+## 集成部署
+
+GitHub Pages 用于当前本地优先演示版。要启用 DeepSeek 和曲库服务端适配器，应将仓库导入 Vercel：在 Vercel 创建 Project 并导入仓库；在 Environment Variables 添加 `DEEPSEEK_API_KEY`（只在 Vercel 保存，绝不上传 GitHub）；部署后由 `/api/ai` 完成品味记忆、功能歌单和乐评大纲生成。只有获得音乐服务的正式合作网关后才填写 `NETEASE_OFFICIAL_GATEWAY_URL` 与 token；否则使用文件导入。
+
+`api/ai.js` 将 DeepSeek 密钥隔离在服务端。`api/providers/netease.js` 是合规的音乐服务适配边界：只接受公开歌单链接，并且只有配置正式授权网关时才返回曲库数据。
