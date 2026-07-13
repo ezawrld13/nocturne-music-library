@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NOCTURNE — 一个会学习你品味的私人音乐推荐库。" />
+    <title>NOCTURNE / PRIVATE MUSIC INDEX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="NOCTURNE 首页">NOCTURNE<span>®</span></a>
+      <div class="header-meta"><span>PERSONAL MUSIC INDEX</span><span id="date"></span></div>
+      <button class="menu-button" id="surpriseButton">SURPRISE ME <span>↗</span></button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">ISSUE 01 / YOUR TASTE, IN MOTION</p>
+        <h1>听得越诚实，<br /><em>推荐越像你。</em></h1>
+        <div class="hero-footer">
+          <p>不是又一个歌单。<br />这是你的声音档案。</p>
+          <div class="taste-score"><span>当前品味密度</span><strong id="tasteScore">—</strong><small>/ 100</small></div>
+        </div>
+      </section>
+
+      <section class="signal-grid" aria-label="音乐偏好概览">
+        <article><span>已评分</span><strong id="ratedCount">0</strong><small>RECORDS</small></article>
+        <article><span>偏好能量</span><strong id="energyLabel">—</strong><small>MOOD</small></article>
+        <article><span>核心声音</span><strong id="topTag">—</strong><small>SIGNAL</small></article>
+        <article class="yellow"><span>下一次校准</span><strong id="nextCalibration">10</strong><small>RATINGS LEFT</small></article>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">FOR YOU / REFRESHED LIVE</p><h2>今日收件箱</h2></div>
+        <p class="section-note">给推荐打分。系统会用你的反馈更新下一轮选择，并显示推荐的依据。</p>
+      </section>
+
+      <section class="recommendations" id="recommendations" aria-live="polite"></section>
+
+      <section class="library-section">
+        <div class="library-intro">
+          <p class="eyebrow">THE ARCHIVE / FILTER & FIND</p>
+          <h2>你的私人索引</h2>
+          <p>用情绪与参数筛出当下该听的声音。</p>
+        </div>
+        <form class="filters" id="filters">
+          <label>情绪<select name="mood"><option value="all">全部情绪</option></select></label>
+          <label>年代<select name="era"><option value="all">全部年代</option><option value="2010">2010s</option><option value="2020">2020s</option></select></label>
+          <label>能量<select name="energy"><option value="all">全部能量</option><option value="low">低能量</option><option value="mid">中能量</option><option value="high">高能量</option></select></label>
+          <label>状态<select name="status"><option value="all">全部记录</option><option value="rated">已评分</option><option value="unrated">未评分</option></select></label>
+        </form>
+        <div class="archive-head"><span id="archiveCount">0 RECORDS</span><span>ARTIST / TITLE / SIGNAL / YOUR SCORE</span></div>
+        <div class="archive-list" id="archiveList"></div>
+      </section>
+    </main>
+
+    <footer><span>NOCTURNE © 2026</span><span>BUILT AS A PERSONAL AI MUSIC STUDY</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <template id="recommendationTemplate">
+      <article class="recommendation-card">
+        <div class="cover"><span class="cover-code"></span></div>
+        <div class="rec-content">
+          <div class="rec-topline"><span class="rec-number"></span><span class="match"></span></div>
+          <h3></h3><p class="artist"></p>
+          <p class="reason"></p>
+          <div class="tags"></div>
+          <div class="rating-row"><span>你的评分</span><div class="rating-buttons" role="group" aria-label="为这首歌评分"></div><output>未评分</output></div>
+        </div>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
+
