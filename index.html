@@ -14,7 +14,7 @@
     <header class="site-header">
       <a class="brand" href="#top" aria-label="NOCTURNE 首页">NOCTURNE<span>®</span></a>
       <div class="header-meta"><span>PERSONAL MUSIC INDEX</span><span id="date"></span></div>
-      <button class="menu-button" id="surpriseButton">SURPRISE ME <span>↗</span></button>
+      <div class="header-actions"><button class="text-button" id="queueButton">QUEUE <b id="queueCount">0</b></button><button class="menu-button" id="importButton">IMPORT <span>↗</span></button></div>
     </header>
 
     <main id="top">
@@ -40,6 +40,7 @@
       </section>
 
       <section class="recommendations" id="recommendations" aria-live="polite"></section>
+      <section class="workspace"><div class="workspace-head"><div><p class="eyebrow">CONTROL ROOM / LOCAL-FIRST</p><h2>管理你的曲库</h2></div><button class="add-track" id="addTrackButton">+ ADD A RECORD</button></div><div class="workspace-grid"><article><p class="eyebrow">PLAY QUEUE</p><div id="queueList" class="queue-list">队列为空。将曲目加入队列。</div></article><article class="now-playing"><p class="eyebrow">NOW PLAYING</p><div class="mini-disc"></div><h3 id="playerTitle">选择一首记录</h3><p id="playerArtist">从你的曲库开始</p><a id="listenLink" href="https://www.youtube.com" target="_blank" rel="noreferrer">LISTEN ↗</a></article><article><p class="eyebrow">DATA PORTABILITY</p><h3>你的数据，留在你手里。</h3><p>导入 JSON 或 CSV；评分和队列默认保存在浏览器中。</p><button class="text-button" id="exportButton">EXPORT LIBRARY ↓</button></article></div></section>
 
       <section class="library-section">
         <div class="library-intro">
@@ -58,7 +59,7 @@
       </section>
     </main>
 
-    <footer><span>NOCTURNE © 2026</span><span>BUILT AS A PERSONAL AI MUSIC STUDY</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer><span>NOCTURNE © 2026</span><span>BUILT AS A PERSONAL AI MUSIC STUDY</span><a href="#top">BACK TO TOP ↑</a></footer><input id="fileInput" type="file" accept=".json,.csv" hidden /><dialog id="trackDialog"><form method="dialog" id="trackForm"><p class="eyebrow">ADD TO ARCHIVE</p><label>歌曲<input required name="title" /></label><label>音乐人<input required name="artist" /></label><label>年份<input required name="year" type="number" value="2024" /></label><label>标签（逗号隔开）<input required name="tags" placeholder="ambient, night" /></label><button class="menu-button" value="default">SAVE RECORD</button></form></dialog>
     <template id="recommendationTemplate">
       <article class="recommendation-card">
         <div class="cover"><span class="cover-code"></span></div>
@@ -74,4 +75,3 @@
     <script src="app.js"></script>
   </body>
 </html>
-
